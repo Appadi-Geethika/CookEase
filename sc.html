@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spaghetti Carbonara Recipe</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            background-color: white;
+        }
+        .sidebar {
+            width: 120px;
+            background-color: #ff8c00;
+            color: white;
+            padding: 20px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 10px;
+            display: block;
+        }
+        .sidebar a:hover {
+            background-color: #e67e00;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            margin-left: 140px;
+            text-align: center;
+            padding: 20px;
+        }
+        .content {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        .image-container img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+        .recipe-details {
+            flex: 1;
+            text-align: left;
+        }
+        .ingredients {
+            width: 100%;
+            margin-top: 20px;
+        }
+        .ingredient-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .ingredient-table th, .ingredient-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .ingredient-table th {
+            background-color: #ff8c00;
+            color: white;
+        }
+        .price {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20px;
+            color: #ff8c00;
+        }
+        button {
+            background-color: #ff8c00;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #e67e00;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <a href="#">Home</a>
+        <a href="#">Recipes</a>
+        <a href="#">Cart</a>
+    </div>
+
+    <div class="container">
+        <h1>Spaghetti Carbonara</h1>
+        <p>A classic Italian pasta dish made with eggs, cheese, pancetta, and pepper.</p>
+
+        <div class="content">
+            <div class="image-container">
+                <img src="https://cdn.pixabay.com/photo/2015/04/08/13/13/pasta-712664_640.jpg" alt="Spaghetti Carbonara">
+            </div>
+            <div class="recipe-details">
+                <h2>Ingredients</h2>
+                <label for="quantity">Select Servings:</label>
+                <select id="quantity" onchange="updateIngredients()">
+                    <option value="2">2 Servings</option>
+                    <option value="4">4 Servings</option>
+                    <option value="6">6 Servings</option>
+                </select>
+
+                <table class="ingredient-table">
+                    <thead>
+                        <tr>
+                            <th>Ingredient</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ingredient-list">
+                        <!-- Dynamic ingredient list -->
+                    </tbody>
+                </table>
+                
+                <p class="price">Total Price: ₹<span id="price">0.00</span></p>
+
+                <button onclick="addToCart()">Add to Cart</button>
+                <button id="goToCart" onclick="goToCart()" style="display:none;">Go to Cart</button>
+            </div>
+        </div>
+
+        <h2>Method</h2>
+        <ol>
+            <li>Bring a large pot of salted water to a boil and cook the spaghetti until al dente.</li>
+            <li>In a large bowl, whisk together eggs and grated Pecorino Romano cheese.</li>
+            <li>In a large pan, cook the pancetta over medium heat until crispy.</li>
+            <li>Drain the spaghetti and add it to the pan with the pancetta, tossing to combine.</li>
+            <li>Remove the pan from heat and quickly pour in the egg and cheese mixture, stirring constantly to create a creamy sauce.</li>
+            <li>Season with freshly ground black pepper and serve immediately.</li>
+        </ol>
+    </div>
+
+    <script>
+        const basePrice = 300; // Base price for 2 servings
+        const ingredientData = {
+            2: [
+                { name: "Spaghetti", qty: "200g" },
+                { name: "Pancetta", qty: "100g" },
+                { name: "Eggs", qty: "2 large" },
+                { name: "Pecorino Romano Cheese", qty: "50g" },
+                { name: "Black Pepper", qty: "To taste" },
+                { name: "Salt", qty: "To taste" }
+            ],
+            4: [
+                { name: "Spaghetti", qty: "400g" },
+                { name: "Pancetta", qty: "200g" },
+                { name: "Eggs", qty: "4 large" },
+                { name: "Pecorino Romano Cheese", qty: "100g" },
+                { name: "Black Pepper", qty: "To taste" },
+                { name: "Salt", qty: "To taste" }
+            ],
+            6: [
+                { name: "Spaghetti", qty: "600g" },
+                { name: "Pancetta", qty: "300g" },
+                { name: "Eggs", qty: "6 large" },
+                { name: "Pecorino Romano Cheese", qty: "150g" },
+                { name: "Black Pepper", qty: "To taste" },
+                { name: "Salt", qty: "To taste" }
+            ]
+        };
+
+        function updateIngredients() {
+            const quantity = document.getElementById("quantity").value;
+            const ingredientList = document.getElementById("ingredient-list");
+            ingredientList.innerHTML = "";
+
+            ingredientData[quantity].forEach(ingredient => {
+                const row = document.createElement("tr");
+                row.innerHTML = `<td>${ingredient.name}</td><td>${ingredient.qty}</td>`;
+                ingredientList.appendChild(row);
+            });
+
+            document.getElementById("price").textContent = (quantity * basePrice).toFixed(2);
+        }
+
+        function addToCart() {
+            document.querySelector("button[onclick='addToCart()']").style.display = "none";
+            document.getElementById("goToCart").style.display = "block";
+        }
+
+        function goToCart() {
+            window.location.href = "cart.html";
+        }
+
+        updateIngredients(); // Initialize with default selection
+    </script>
+
+</body>
+</html>

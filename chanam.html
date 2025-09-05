@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chana Masala Recipe</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: white;
+            display: flex;
+        }
+        .sidebar {
+            width: 120px;
+            background-color: #ff8c00;
+            color: white;
+            padding: 20px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 10px;
+            display: block;
+        }
+        .sidebar a:hover {
+            background-color: #e67e00;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            margin-left: 140px;
+            text-align: center;
+        }
+        .content {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        .image-container img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+        .recipe-details {
+            flex: 1;
+            text-align: left;
+        }
+        .ingredients {
+            width: 100%;
+            margin-top: 20px;
+        }
+        .ingredient-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .ingredient-table th, .ingredient-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .ingredient-table th {
+            background-color: #ff8c00;
+            color: white;
+        }
+        .ingredient-table td input {
+            width: 70px;
+            padding: 5px;
+            text-align: center;
+        }
+        .price {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20px;
+            color: #ff8c00;
+        }
+        button {
+            background-color: #ff8c00;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            display: block;
+            margin: 10px auto;
+        }
+        button:hover {
+            background-color: #e67e00;
+        }
+        .quantity-select select {
+            font-size: 18px;
+            padding: 8px;
+            width: 150px;
+            background-color: #ff8c00;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <a href="#">Home</a>
+    <a href="#">About Us</a>
+    <a href="#">Recipes</a>
+    <a href="#">Contact</a>
+</div>
+
+<div class="container">
+    <h1>Chana Masala</h1>
+    <div class="content">
+        <div class="image-container">
+            <img src="https://as2.ftcdn.net/v2/jpg/06/75/97/33/1000_F_675973352_yZ3zuvicftJ7x60my2uhfHUCPPFKZLQQ.jpg" alt="Chana Masala">
+        </div>
+        <div class="recipe-details">
+            <p>A delicious and flavorful chickpea curry.</p>
+        </div>
+    </div>
+
+    <div class="quantity-select">
+        <label for="quantity">Select Quantity:</label>
+        <select id="quantity" onchange="updateIngredientsAndPrice()">
+            <option value="1">1 serving</option>
+            <option value="2">2 servings</option>
+            <option value="4">4 servings</option>
+        </select>
+    </div>
+
+    <div class="ingredients">
+        <h3>Customize Ingredients:</h3>
+        <table class="ingredient-table">
+            <thead>
+                <tr>
+                    <th>Ingredient</th>
+                    <th>Quantity (grams)</th>
+                    <th>Price per gram (₹)</th>
+                    <th>Total Price (₹)</th>
+                </tr>
+            </thead>
+            <tbody id="ingredients-container">
+            </tbody>
+        </table>
+    </div>
+
+    <div class="price">
+        <p>Total Price: ₹<span id="total-price">0.00</span></p>
+    </div>
+
+    <button onclick="addToCart()">Add to Cart</button>
+</div>
+
+<script>
+    const ingredientData = [
+    { name: "Chickpeas (cooked)", pricePerGram: 0.15, defaultGrams: 100 },       // ₹150/kg (cooked)
+    { name: "Onion", pricePerGram: 0.04, defaultGrams: 50 },                     // ₹40/kg
+    { name: "Tomato", pricePerGram: 0.05, defaultGrams: 50 },                    // ₹50/kg
+    { name: "Ginger Garlic Paste", pricePerGram: 0.80, defaultGrams: 10 },       // ₹80/100g
+    { name: "Cumin Seeds", pricePerGram: 1.80, defaultGrams: 5 },                // ₹180/100g
+    { name: "Turmeric Powder", pricePerGram: 0.60, defaultGrams: 3 },            // ₹60/100g
+    { name: "Red Chili Powder", pricePerGram: 1.20, defaultGrams: 3 },           // ₹120/100g
+    { name: "Garam Masala", pricePerGram: 1.50, defaultGrams: 5 },               // ₹150/100g
+    { name: "Salt", pricePerGram: 0.02, defaultGrams: 5 },                       // ₹20/kg
+    { name: "Oil", pricePerGram: 0.12, defaultGrams: 10 },                       // ₹120/litre
+    { name: "Coriander Leaves", pricePerGram: 0.80, defaultGrams: 5 }            // ₹8/bunch (~10g)
+];
+    function loadIngredients() {
+        const container = document.getElementById("ingredients-container");
+        container.innerHTML = ""; 
+        ingredientData.forEach((ingredient, index) => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>${ingredient.name}</td>
+                <td>
+                    <input type="number" id="quantity-${index}" value="${ingredient.defaultGrams}" min="0" step="5"
+                        oninput="updatePrice()">
+                </td>
+                <td>₹${ingredient.pricePerGram.toFixed(2)}</td>
+                <td>₹<span id="total-ingredient-${index}">${(ingredient.defaultGrams * ingredient.pricePerGram).toFixed(2)}</span></td>
+            `;
+            container.appendChild(row);
+        });
+        updatePrice();
+    }
+
+    function updatePrice() {
+        let totalPrice = 0;
+        ingredientData.forEach((ingredient, index) => {
+            const quantity = parseFloat(document.getElementById(`quantity-${index}`).value) || 0;
+            const ingredientTotal = ingredient.pricePerGram * quantity;
+            document.getElementById(`total-ingredient-${index}`).textContent = ingredientTotal.toFixed(2);
+            totalPrice += ingredientTotal;
+        });
+        document.getElementById("total-price").textContent = totalPrice.toFixed(2);
+    }
+
+    function updateIngredientsAndPrice() {
+        const quantityMultiplier = parseInt(document.getElementById("quantity").value);
+        ingredientData.forEach((ingredient, index) => {
+            const newQuantity = ingredient.defaultGrams * quantityMultiplier;
+            document.getElementById(`quantity-${index}`).value = newQuantity;
+        });
+        updatePrice();
+    }
+
+    function addToCart() {
+        alert("Ingredients added to cart successfully!");
+    }
+
+    loadIngredients();
+</script>
+
+</body>
+</html>

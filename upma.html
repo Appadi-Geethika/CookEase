@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quinoa Upma Recipe</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            box-sizing: border-box;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px;
+            padding: 20px;
+            width: 100%;
+            max-width: 1200px;
+        }
+        .content {
+            display: flex;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        .image-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+        .details-container {
+            flex: 2;
+            padding-left: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        .recipe-details {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        .quantity-select {
+            margin-bottom: 20px;
+        }
+        .quantity-select label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .quantity-select select {
+            width: 100%;
+            padding: 8px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            background-color: white;
+            color: #333;
+        }
+        .ingredients {
+            margin-bottom: 20px;
+        }
+        .ingredients-list {
+            padding-left: 20px;
+        }
+        .ingredients h3 {
+            margin-top: 0;
+        }
+        .ingredients button {
+            background-color: #ff8c00;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+        .ingredients button:hover {
+            background-color: #e67e00;
+        }
+        .price {
+            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .add-to-cart, .go-to-cart {
+            margin-bottom: 20px;
+        }
+        .add-to-cart button, .go-to-cart button {
+            background-color: #ff8c00;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+        .add-to-cart button:hover, .go-to-cart button:hover {
+            background-color: #e67e00;
+        }
+        .recipe-method {
+            margin-top: 20px;
+            width: 100%;
+        }
+        .recipe-method h3 {
+            margin-top: 0;
+        }
+        .ingredient-item {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .testimonial {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #ff8c00;
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .testimonial p {
+            font-style: italic;
+            margin: 0;
+            padding: 10px;
+        }
+        .testimonial .rating {
+            color: white;
+            margin-top: 10px;
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .rating span {
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <div class="image-container">
+                 <img src="https://herbivo.in/wp-content/uploads/2022/04/Quinoa-Upma.jpg" alt="Quinoa Upma" class="recipe-img">
+            </div>
+            <div class="details-container">
+                <div class="recipe-details">
+                    <h1>Quinoa Upma</h1>
+                    <p>A healthy and delicious South Indian breakfast made with quinoa and vegetables.</p>
+                </div>
+                <div class="quantity-select">
+                    <label for="quantity">Select Quantity:</label>
+                    <select id="quantity" onchange="updateIngredientsAndPrice()">
+                        <option value="1">Serves 2</option>
+                        <option value="2">Serves 4</option>
+                        <option value="4">Serves 6</option>
+                    </select>
+                </div>
+                <div class="ingredients">
+                    <button id="ingredients-button" style="display: none;" onclick="toggleIngredients()">Show Ingredients</button>
+                    <div id="ingredients-list" class="ingredients-list">
+                        <h3>Ingredients:</h3>
+                        <ul id="ingredient-list">
+                            <!-- Ingredients will be displayed here -->
+                        </ul>
+                    </div>
+                </div>
+                <div class="price">
+                    <p>Price per serving: ₹<span id="price">0.00</span></p>
+                </div>
+                <div class="add-to-cart">
+                    <button onclick="addToCart()">Add to Cart</button>
+                </div>
+                <div class="go-to-cart" style="display: none;">
+                    <button onclick="goToCart()">Go to Cart</button>
+                </div>
+            </div>
+        </div>
+        <div class="recipe-method">
+            <h3>Method:</h3>
+            <ol>
+                <li>Rinse quinoa thoroughly under running water and drain well.</li>
+                <li>Heat oil in a pan and add mustard seeds. Let them splutter.</li>
+                <li>Add urad dal and chana dal. Sauté until golden brown.</li>
+                <li>Add chopped onions, green chilies, ginger, and curry leaves. Sauté until onions are translucent.</li>
+                <li>Add chopped vegetables (carrots, peas, beans) and sauté for a few minutes.</li>
+                <li>Add rinsed quinoa, turmeric powder, and salt. Mix well.</li>
+                <li>Add water and bring to a boil. Reduce heat and cover. Cook until quinoa is tender and water is absorbed.</li>
+                <li>Garnish with chopped coriander leaves and serve hot with coconut chutney or sambar.</li>
+            </ol>
+        </div>
+        <div class="testimonial" id="testimonial">
+            <p>"Quinoa Upma is a perfect blend of health and taste. A great start to the day!"</p>
+            <div class="rating">
+                <span>&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const reviews = [
+            {
+                text: "Quinoa Upma is a perfect blend of health and taste. A great start to the day!",
+                rating: "&#9733;&#9733;&#9733;&#9733;&#9734;"
+            },
+            {
+                text: "Delicious and healthy breakfast option. Loved the texture and flavors.",
+                rating: "&#9733;&#9733;&#9733;&#9733;&#9733;"
+            },
+            {
+                text: "Quick and easy to make. The whole family enjoyed it.",
+                rating: "&#9733;&#9733;&#9733;&#9733;&#9734;"
+            }
+        ];
+
+        let currentIndex = 0;
+        const testimonialElement = document.getElementById("testimonial");
+
+        function displayNextReview() {
+            currentIndex = (currentIndex + 1) % reviews.length;
+            const review = reviews[currentIndex];
+            testimonialElement.innerHTML = `
+                <p>"${review.text}"</p>
+                <div class="rating">
+                    <span>${review.rating}</span>
+                </div>
+            `;
+        }
+
+        setInterval(displayNextReview, 5000); // Change review every 5 seconds
+        displayNextReview(); // Display the first review immediately
+
+        function updateIngredientsAndPrice() {
+            toggleIngredients(); // Hide ingredients list initially if not hidden
+            updateIngredients();
+            updatePrice();
+        }
+
+        function toggleIngredients() {
+            const ingredientsList = document.getElementById("ingredients-list");
+            const isVisible = ingredientsList.style.display === "block";
+            ingredientsList.style.display = isVisible ? "none" : "block";
+        }
+
+        function updateIngredients() {
+            const quantity = document.getElementById("quantity").value;
+            const ingredientList = document.getElementById("ingredient-list");
+            ingredientList.innerHTML = "";
+
+            ingredients[quantity].forEach(ingredient => {
+                const listItem = document.createElement("li");
+                listItem.classList.add("ingredient-item");
+                listItem.textContent = ingredient;
+                ingredientList.appendChild(listItem);
+            });
+        }
+
+        function updatePrice() {
+            const quantity = document.getElementById("quantity").value;
+            const priceElement = document.getElementById("price");
+            priceElement.textContent = prices[quantity];
+        }
+
+        const ingredients = {
+            "1": [
+                "Quinoa - 1 cup",
+                "Onion - 1 medium, finely chopped",
+                "Green chilies - 2, chopped",
+                "Ginger - 1-inch piece, grated",
+                "Curry leaves - a few",
+                "Mustard seeds - 1/2 teaspoon",
+                "Urad dal - 1 tablespoon",
+                "Chana dal - 1 tablespoon",
+                "Mixed vegetables (carrots, peas, beans) - 1 cup, chopped",
+                "Turmeric powder - 1/4 teaspoon",
+                "Salt - to taste",
+                "Water - 2 cups",
+                "Oil - 2 tablespoons",
+                "Coriander leaves - for garnish"
+            ],
+            "2": [
+                "Quinoa - 2 cups",
+                "Onion - 2 medium, finely chopped",
+                "Green chilies - 4, chopped",
+                "Ginger - 2-inch piece, grated",
+                "Curry leaves - a few",
+                "Mustard seeds - 1 teaspoon",
+                "Urad dal - 2 tablespoons",
+                "Chana dal - 2 tablespoons",
+                "Mixed vegetables (carrots, peas, beans) - 2 cups, chopped",
+                "Turmeric powder - 1/2 teaspoon",
+                "Salt - to taste",
+                "Water - 4 cups",
+                "Oil - 4 tablespoons",
+                "Coriander leaves - for garnish"
+            ],
+            "4": [
+                "Quinoa - 4 cups",
+                "Onion - 4 medium, finely chopped",
+                "Green chilies - 8, chopped",
+                "Ginger - 4-inch piece, grated",
+                "Curry leaves - a few",
+                "Mustard seeds - 2 teaspoons",
+                "Urad dal - 4 tablespoons",
+                "Chana dal - 4 tablespoons",
+                "Mixed vegetables (carrots, peas, beans) - 4 cups, chopped",
+                "Turmeric powder - 1 teaspoon",
+                "Salt - to taste",
+                "Water - 8 cups",
+                "Oil - 8 tablespoons",
+                "Coriander leaves - for garnish"
+            ]
+        };
+
+        const prices = {
+            "1": "120",
+            "2": "220",
+            "4": "400"
+        };
+
+        function addToCart() {
+            alert("Added to Cart!");
+            document.querySelector(".go-to-cart").style.display = "block";
+        }
+
+        function goToCart() {
+            alert("Going to Cart!");
+        }
+    </script>
+</body>
+</html>

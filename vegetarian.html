@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vegetarian Recipes - CookEase</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* General styles */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #ff8c00; /* Indian bright orange background color */
+            color: #333; /* Default text color */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        /* Navigation styles */
+        nav {
+            background-color: #ff8c00; /* Indian bright orange background color */
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+
+        .logo-img {
+            height: 50px; /* Adjust height as needed */
+            width: auto; /* Maintain aspect ratio */
+        }
+
+        .nav-links {
+            list-style-type: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-right: 20px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main sections */
+        .section {
+            padding: 40px 0;
+            background-color: #fff; /* White background color for sections */
+            text-align: center; /* Center align section content */
+            border-top: 5px solid #ff8c00; /* Indian bright orange top border */
+        }
+
+        .section-heading {
+            margin-bottom: 20px;
+        }
+
+        section h2 {
+            margin-bottom: 20px;
+        }
+
+        section p {
+            margin-bottom: 40px;
+        }
+
+        .recipe-categories {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .recipe-category {
+            width: 30%;
+            padding: 10px;
+            background-color: #f8f8f8; /* Light gray background for recipe categories */
+            border: 1px solid #ccc; /* Gray border for recipe category cards */
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: left; /* Align text to the left */
+            margin-bottom: 20px;
+        }
+
+        .recipe-img {
+            width: 100%; /* Ensure image fills its container */
+            border-radius: 5px 5px 0 0; /* Rounded corners only at the top */
+        }
+
+        .recipe-category h3 {
+            margin-top: 10px;
+        }
+
+        .recipe-category p {
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #ff8c00; /* Indian bright orange background for buttons */
+            color: #fff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+            display: block; /* Make the button full width */
+        }
+
+        .btn:hover {
+            background-color: #ff7f00; /* Darker shade of Indian bright orange on hover */
+        }
+
+        /* Footer styles */
+        footer {
+            background-color: #ff8c00;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links li {
+                margin-bottom: 10px;
+            }
+
+            .recipe-category {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+                     <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#meal-kits">Meal Kits</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Vegetarian Recipes -->
+        <section id="vegetarian-recipes" class="section">
+            <div class="container">
+                <h2 class="section-heading">Vegetarian Recipes</h2>
+                <div class="recipe-categories">
+                    <!-- Recipe 1: Methi Chaman -->
+                    <div class="recipe-category">
+                        <img src="https://madscookhouse.com/wp-content/uploads/2022/01/Methi-Chaman.jpg" alt="Methi Chaman" class="recipe-img">
+                        <h3>Methi Chaman</h3>
+                        <p>Paneer and fenugreek leaves cooked in a creamy spinach gravy.</p>
+                        <a href="methi.html" class="btn">View Recipe</a>
+                    </div>
+
+                    <!-- Recipe 2: Aloo Gobi -->
+                    <div class="recipe-category">
+                        <img src="https://as2.ftcdn.net/v2/jpg/08/04/86/81/1000_F_804868190_EcE37wfGl8ObEwq6Loafp6XdMsMH4QlP.jpg" alt="Aloo Gobi" class="recipe-img">
+                        <h3>Aloo Gobi</h3>
+                        <p>Potato and cauliflower curry with a blend of spices.</p>
+                       <a href="aloo.html" class="btn">View Recipe</a>
+                    </div>
+
+                    <!-- Recipe 3: Chana Masala -->
+                    <div class="recipe-category">
+                        <img src="https://as2.ftcdn.net/v2/jpg/06/75/97/33/1000_F_675973352_yZ3zuvicftJ7x60my2uhfHUCPPFKZLQQ.jpg" alt="Chana Masala" class="recipe-img">
+                        <h3>Chana Masala</h3>
+                        <p>Spicy chickpea curry flavored with Indian spices.</p>
+                        <a href="chanam.html" class="btn">View Recipe</a>
+
+                    </div>
+
+                    <!-- Recipe 4: Mutter Paneer -->
+                    <div class="recipe-category">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsPTGhKXKXi1tL5ggeutz3QtJ5r_j0aBKicA&s" alt="Mutter Paneer" class="recipe-img">
+                        <h3>Mutter Paneer</h3>
+                        <p>Cottage cheese and peas cooked in a tomato-based gravy.</p>
+                        <a href="matarp.html" class="btn">View Recipe</a>
+                    </div>
+
+                    <!-- Recipe 5: Vegetable Biryani -->
+                    <div class="recipe-category">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3HHw5Q-fZv52oTxWacSNfFFnxwhHfweb6TQ&s" alt="Vegetable Biryani" class="recipe-img">
+                        <h3>Vegetable Biryani</h3>
+                        <p>Fragrant rice dish with mixed vegetables and aromatic spices.</p>
+                        <a href="vegb.html" class="btn">View Recipe</a>
+                    </div>
+
+                  
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 CookEase. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

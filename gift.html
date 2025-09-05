@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CookEase - Gift Cards</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f8f8f8;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+        }
+        .gift-card {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: #fff;
+        }
+        .button {
+            padding: 10px 20px;
+            background-color: orange;
+            color: #fff;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            text-align: center;
+        }
+        .button:hover {
+            background-color: darkorange;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Welcome to CookEase</h1>
+        <h2>Gift Cards</h2>
+    </header>
+
+    <div class="container">
+        <div class="gift-card">
+            <h3>CookEase Gift Card</h3>
+            <p>Give the gift of delicious meals! Choose an amount below:</p>
+            <select id="amountSelect">
+                <option value="25"> ₹25</option>
+                <option value="50"> ₹50</option>
+                <option value="100"> ₹100</option>
+            </select>
+            <br><br>
+            <button class="button" onclick="purchaseGiftCard()">Purchase Gift Card</button>
+        </div>
+
+        <div id="successMessage" style="display: none;">
+            <p>Thank you for purchasing a gift card!</p>
+            <p>Gift card code: <span id="giftCardCode"></span></p>
+        </div>
+    </div>
+
+    <script>
+        function purchaseGiftCard() {
+            var amount = document.getElementById("amountSelect").value;
+            
+            // Example API call to process gift card purchase
+            // Replace this with your actual API integration
+            // Simulating a response with a gift card code
+            var giftCardCode = generateGiftCardCode();
+            
+            // Display success message with gift card code
+            document.getElementById("successMessage").style.display = "block";
+            document.getElementById("giftCardCode").textContent = giftCardCode;
+        }
+
+        function generateGiftCardCode() {
+            // Example function to generate a random gift card code
+            return "GIFT2024" + Math.floor(Math.random() * 10000);
+        }
+    </script>
+</body>
+</html>

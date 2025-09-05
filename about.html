@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CookEase - Simplify Your Cooking</title>
+    <style>
+        /* Optional: Add your CSS styles here for the overall page */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f8f8f8;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: orange;
+            color: #fff;
+            text-align: center;
+            padding: 1em 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+            text-align: center; /* Center align content */
+        }
+        .button {
+            margin-top: 20px; /* Add margin for spacing */
+            padding: 10px 20px;
+            background-color: orange;
+            color: #fff;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            text-align: center;
+        }
+        .button:hover {
+            background-color: darkorange;
+        }
+        .hidden {
+            display: none; /* Initially hide the blog content */
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Welcome to CookEase</h1>
+    </header>
+
+    <div class="container">
+        <div id="blogContent" class="hidden">
+            <h2>Discover the Joy of Cooking with CookEase</h2>
+            <p>Welcome to CookEase, your ultimate destination for making cooking a breeze. Whether you're a novice or a seasoned chef, our website is designed to simplify your culinary journey:</p>
+            <ul>
+                <li><strong>Easy Recipes:</strong> Quick and delicious meals that anyone can prepare.</li>
+                <li><strong>Step-by-Step Guidance:</strong> Detailed instructions and tips for every recipe.</li>
+                <li><strong>Ingredient Substitutions:</strong> Handy tips to adapt recipes based on what you have on hand.</li>
+                <li><strong>Time-Saving Techniques:</strong> Tricks and techniques to save time in the kitchen without sacrificing taste.</li>
+            </ul>
+            <p>Join our community today and explore how CookEase can transform your cooking experience into a delightful adventure!</p>
+        </div>
+        <button class="button" onclick="showBlogContent()">Show Blog Content</button>
+        <button class="button" onclick="showJoinButton()" style="display: none;">Join Our Community</button>
+    </div>
+
+    <script>
+        function showBlogContent() {
+            var blogContent = document.getElementById("blogContent");
+            blogContent.classList.remove("hidden"); // Remove the "hidden" class to show content
+            
+            var showButton = document.querySelector('.button:first-of-type');
+            showButton.style.display = 'none'; // Hide the "Show Blog Content" button
+            
+            var joinButton = document.querySelector('.button:nth-of-type(2)');
+            joinButton.style.display = 'inline-block'; // Display the "Join Our Community" button
+        }
+
+        function showJoinButton() {
+            alert("You've joined the community!"); // Example action for joining the community
+        }
+    </script>
+</body>
+</html>
